@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קורס Generative AI | My College</title>
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --secondary-blue: #1e3a8a;
+            --accent-blue: #3b82f6;
+            --light-blue: #eff6ff;
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --gray-light: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header & Logo */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-size: 20px;
+        }
+
+        .logo-text span {
+            color: var(--text-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 5%;
+            min-height: calc(100vh - 81px);
+            background: radial-gradient(circle at 80% 20%, rgba(30, 58, 138, 0.3) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding-left: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary-blue);
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to left, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .feature-icon {
+            color: var(--accent-blue);
+            margin-left: 12px;
+            font-size: 20px;
+        }
+
+        /* Form Container */
+        .form-container {
+            flex: 0 0 420px;
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            .hero-content {
+                padding-left: 0;
+                margin-bottom: 40px;
+            }
+            .feature-item {
+                justify-content: center;
+            }
+            .form-container {
+                width: 100%;
+                flex: none;
+            }
+        }
+
+        .form-container h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .form-container p {
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(15, 23, 42, 0.8);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+            text-align: right;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #090d16;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">MC</div>
+            <div class="logo-text">My <span>College</span></div>
+        </a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">מיוחד לחיילים משוחררים 🎖️</span>
+            <h1>תפסו מקצוע לעתיד בקורס Generative AI</h1>
+            <p class="hero-description">
+                הזדמנות בלעדית ללוחמים ותומכי לחימה משוחררים להיכנס לעולם ההייטק והבינה המלאכותית. תלמדו איך לפתח, לעצב ולייעל פתרונות AI מתקדמים מאפס, ללא צורך בידע מקדים!
+            </p>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">👤</span>
+                    <span>מרצה קורס: <strong>חגי און</strong>, מומחה בינלאומי ב-Gen AI</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">💻</span>
+                    <span>הלימודים מתקיימים באופן מלא ב-<strong>Zoom</strong> (נוח וגמיש)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🎓</span>
+                    <span>תעודה מקצועית מטעם <strong>My College</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2>הבטיחו את מקומכם בקורס</h2>
+            <p>השאירו פרטים ונציג לימודים יחזור אליכם בהקדם</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="last-name">שם משפחה</label>
+                    <input type="text" id="last-name" name="last_name" placeholder="הקלידו שם משפחה" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">כתובת אימייל</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">מספר טלפון</label>
+                    <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
+                </div>
+                <button type="submit" class="btn-submit">אני רוצה לשמוע עוד!</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 My College. כל הזכויות שמורות לחיילים משוחררים ולבוגרינו.</p>
+    </footer>
+
+</body>
+</html>
